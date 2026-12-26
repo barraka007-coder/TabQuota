@@ -1,19 +1,23 @@
-name: Attach release package
+name: Publish v1.0.0
 on:
-  release:
-    types: [published]
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release.yml']
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
-  upload:
+  publish:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Verify and attach original package
+      - name: Verify and publish original package
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ github.event.release.tag_name }}
         run: |
-          test "$RELEASE_TAG" = "v1.0.0"
           echo "11abcff6a533a4999951ac86e648a6f24d04d1ad43ff35ee58f78afd62faf154  dist/TabQuota-1.0.0.zip" | sha256sum -c -
-          gh release upload "$RELEASE_TAG" dist/TabQuota-1.0.0.zip
+          if gh release view v1.0.0 >/dev/null 2>&1; then
+            echo "Release already exists; refusing to overwrite it."
+            exit 0
+          fi
+          gh release create v1.0.0 dist/TabQuota-1.0.0.zip --target "$GITHUB_SHA" --title "TabQuota v1.0.0" --notes "First public release. Configurable global or per-window tab quotas, LRU eviction, active/pinned/audible tab protection, protected domains, local history and pause controls. English and Czech UI, no dependencies or telemetry. Extract the ZIP and use Load unpacked in chrome://extensions (Chrome 121+), selecting extension/. The default 20-tab limit is active immediately; save important work before installation. 19 automated tests passed locally and in GitHub Actions. SHA-256: 11abcff6a533a4999951ac86e648a6f24d04d1ad43ff35ee58f78afd62faf154."
