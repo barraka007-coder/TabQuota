@@ -1,0 +1,19 @@
+name: Attach release package
+on:
+  release:
+    types: [published]
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and attach original package
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          test "$RELEASE_TAG" = "v1.0.0"
+          echo "11abcff6a533a4999951ac86e648a6f24d04d1ad43ff35ee58f78afd62faf154  dist/TabQuota-1.0.0.zip" | sha256sum -c -
+          gh release upload "$RELEASE_TAG" dist/TabQuota-1.0.0.zip
