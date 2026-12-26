@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TabQuota</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+<header><img src="icons/48.png" width="36" height="36" alt=""><div><h1>TabQuota</h1><p id="subtitle"></p></div><select id="language" aria-label="Language"><option value="auto">Auto</option><option value="cs">CZ</option><option value="en">EN</option></select></header>
+<section class="status" aria-live="polite">
+  <div><span class="overline" id="openLabel"></span><strong id="count">—</strong></div>
+  <div class="status-right"><span id="statusBadge"></span><small id="statusDetails"></small></div>
+</section>
+<form id="settings">
+  <label class="switch-row"><span id="enabledLabel"></span><input type="checkbox" class="switch" id="enabled"></label>
+  <div class="fields">
+    <label for="limit"><span id="limitLabel"></span><input id="limit" type="number" min="1" max="999" required></label>
+    <label for="scope"><span id="scopeLabel"></span><select id="scope"><option value="global" id="globalLabel"></option><option value="window" id="windowLabel"></option></select></label>
+  </div>
+  <h2 id="protectionLabel"></h2>
+  <label class="check"><input type="checkbox" id="pinned"><span id="pinnedLabel"></span></label>
+  <label class="check"><input type="checkbox" id="audible"><span id="audibleLabel"></span></label>
+  <label for="domains" id="domainsLabel"></label>
+  <textarea id="domains" rows="2" placeholder="example.com"></textarea>
+  <small id="domainHint"></small>
+  <div class="actions"><button type="submit" class="primary" id="save"></button><button type="button" class="secondary" id="pause"></button></div>
+  <p id="notice" role="status"></p>
+</form>
+<section class="history">
+  <div class="section-head"><h2 id="historyLabel"></h2><button class="link" id="clear" type="button"></button></div>
+  <p class="hint" id="historyHint"></p>
+  <ul id="history"></ul>
+</section>
+<footer>v1.0.0 <span id="localLabel"></span></footer>
+<script type="module" src="popup.mjs"></script>
+</body></html>
